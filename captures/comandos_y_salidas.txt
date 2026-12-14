@@ -1,0 +1,181 @@
+=== 1. CLONE: copiar el repositori remot (main) a l'entorn local ===
+$ git clone https://github.com/miguelyt412-oss/entrega3-estrategia-git.git
+Cloning into 'entrega3-estrategia-git'...
+
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+$ git log --oneline --graph --all
+* c48ae93 Initial commit
+
+=== 2. BRANCH 'work': crear la branca de treball local ===
+$ git branch work
+
+$ git checkout work
+Switched to branch 'work'
+
+$ git add estrategia.md
+
+$ git commit -m 'work: afegit estrategia.md amb el flux de treball'
+[work 29e5eee] work: afegit estrategia.md amb el flux de treball
+ 1 file changed, 15 insertions(+)
+ create mode 100644 estrategia.md
+
+$ git add README.md
+
+$ git commit -m 'work: actualitzat README.md'
+[work 97a4ccd] work: actualitzat README.md
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+$ git log --oneline --graph --all
+* 97a4ccd work: actualitzat README.md
+* 29e5eee work: afegit estrategia.md amb el flux de treball
+* c48ae93 Initial commit
+
+=== 3. MERGE: fusionar 'work' amb 'main' local ===
+$ git checkout main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+
+$ git merge --no-ff work -m "Merge branch 'work' into main"
+Merge made by the 'ort' strategy.
+ README.md     |  6 +++++-
+ estrategia.md | 15 +++++++++++++++
+ 2 files changed, 20 insertions(+), 1 deletion(-)
+ create mode 100644 estrategia.md
+
+$ git log --oneline --graph --all
+*   395baa2 Merge branch 'work' into main
+|\  
+| * 97a4ccd work: actualitzat README.md
+| * 29e5eee work: afegit estrategia.md amb el flux de treball
+|/  
+* c48ae93 Initial commit
+
+=== 4. FETCH / PULL: baixar els canvis del remot -> CONFLICTE ===
+$ git fetch origin
+From https://github.com/miguelyt412-oss/entrega3-estrategia-git
+   c48ae93..bbcbcf9  main       -> origin/main
+
+$ git status
+On branch main
+Your branch and 'origin/main' have diverged,
+and have 3 and 1 different commits each, respectively.
+  (use "git pull" to merge the remote branch into yours)
+
+nothing to commit, working tree clean
+
+$ git pull --no-rebase origin main
+From https://github.com/miguelyt412-oss/entrega3-estrategia-git
+ * branch            main       -> FETCH_HEAD
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Automatic merge failed; fix conflicts and then commit the result.
+
+$ git status
+On branch main
+Your branch and 'origin/main' have diverged,
+and have 3 and 1 different commits each, respectively.
+  (use "git pull" to merge the remote branch into yours)
+
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+$ cat README.md
+# entrega3-estrategia-git
+<<<<<<< HEAD
+Pràctica d'estratègia de treball amb Git: versió editada en LOCAL (branca work).
+
+Fitxers del repositori:
+- README.md
+- estrategia.md
+=======
+Pràctica d'estratègia de treball amb Git: versió editada en REMOT (directament a GitHub).
+>>>>>>> bbcbcf9ad08bedd61593304985f3fc149e42542e
+
+--- Resolució del conflicte: es conserven les dues versions (local i remota) ---
+$ cat README.md
+# entrega3-estrategia-git
+Pràctica d'estratègia de treball amb Git.
+
+- Canvi fet en LOCAL (branca work): descripció dels fitxers del repositori.
+- Canvi fet en REMOT (directament a GitHub): descripció de la pràctica.
+- Conflicte resolt manualment conservant les dues versions.
+
+Fitxers del repositori:
+- README.md
+- estrategia.md
+
+$ git add README.md
+
+$ git commit -m 'Resolt conflicte de README.md entre local i remot'
+[main 9588c64] Resolt conflicte de README.md entre local i remot
+
+$ git log --oneline --graph --all
+*   9588c64 Resolt conflicte de README.md entre local i remot
+|\  
+| * bbcbcf9 remot: canvi al README.md fet directament a GitHub
+* |   395baa2 Merge branch 'work' into main
+|\ \  
+| |/  
+|/|   
+| * 97a4ccd work: actualitzat README.md
+| * 29e5eee work: afegit estrategia.md amb el flux de treball
+|/  
+* c48ae93 Initial commit
+
+=== 5. BRANCH 'final': últims retocs abans de publicar ===
+$ git checkout -b final
+Switched to a new branch 'final'
+
+$ git add estrategia.md
+
+$ git commit -m 'final: afegida conclusió a estrategia.md'
+[final 630d806] final: afegida conclusió a estrategia.md
+ 1 file changed, 6 insertions(+)
+
+=== 6. MERGE: fusionar 'final' amb 'main' ===
+$ git checkout main
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 4 commits.
+  (use "git push" to publish your local commits)
+
+$ git merge --no-ff final -m "Merge branch 'final' into main"
+Merge made by the 'ort' strategy.
+ estrategia.md | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+$ git log --oneline --graph --all
+*   7882f86 Merge branch 'final' into main
+|\  
+| * 630d806 final: afegida conclusió a estrategia.md
+|/  
+*   9588c64 Resolt conflicte de README.md entre local i remot
+|\  
+| * bbcbcf9 remot: canvi al README.md fet directament a GitHub
+* |   395baa2 Merge branch 'work' into main
+|\ \  
+| |/  
+|/|   
+| * 97a4ccd work: actualitzat README.md
+| * 29e5eee work: afegit estrategia.md amb el flux de treball
+|/  
+* c48ae93 Initial commit
+
+$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 6 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+
